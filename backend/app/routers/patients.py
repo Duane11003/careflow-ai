@@ -11,6 +11,9 @@ from sqlalchemy.orm import Session
 from app.schemas.appointment import Appointment as AppointmentSchema
 from app.services.appointment_service import get_appointments_by_patient_id
 
+from app.schemas.discharge_record import DischargeRecord as DischargeRecordSchema
+from app.services.discharge_record_service import get_discharge_records_by_patient_id
+
 router = APIRouter()
 
 
@@ -43,3 +46,12 @@ def get_patient_appointments(patient_id: int, db: Annotated[Session, Depends(get
         raise HTTPException(status_code=404, detail="Patient not found")
 
     return get_appointments_by_patient_id(db, patient_id)
+
+
+@router.get('/api/patients/{patient_id}/discharge-records', response_model=list[DischargeRecordSchema])
+def get_patient_discharge_records(patient_id: int, db: Annotated[Session, Depends(get_db)]):
+    patient = get_patient_by_id(db, patient_id)
+    if patient is None:
+        raise HTTPException(status_code=404, detail="Patient not found")
+
+    return get_discharge_records_by_patient_id(db, patient_id)

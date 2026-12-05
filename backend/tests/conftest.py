@@ -13,6 +13,7 @@ from app.models.patient import Patient
 
 from app.models.appointment import Appointment
 from app.models.medication import Medication
+from app.models.discharge_record import DischargeRecord
 
 
 # Create an in-memory SQLite database for testing
@@ -69,6 +70,16 @@ def db_session() -> Generator[Session, None, None]:
             )
         )
 
+        session.commit()
+
+        session.add(
+    DischargeRecord(
+        patient_id=1,
+        diagnosis="Hypertension",
+        discharge_summary="Patient stabilized with medication.",
+        discharge_instructions="Monitor blood pressure daily.",
+    )
+)
         session.commit()
 
         try:
