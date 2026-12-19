@@ -1,6 +1,6 @@
 import { useGetPatientsQuery } from '../api/patientsApi'
 import { PatientList } from '../components/PatientList'
-import { PatientDetails } from '../components/PatientDetails'
+// import { PatientDetails } from '../components/PatientDetails'
 import { PatientSearch } from '../components/PatientSearch'
 import { DropdownFilter } from '../components/DropdownFilter'
 import { useState } from 'react'
