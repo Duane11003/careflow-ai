@@ -2,19 +2,17 @@ from collections.abc import Generator
 from datetime import date
 
 import pytest
+from app.database import Base, get_db
+from app.main import app
+from app.models.appointment import Appointment
+from app.models.discharge_record import DischargeRecord
+from app.models.medication import Medication
+from app.models.patient import Patient
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
-
-from app.database import Base, get_db
-from app.main import app
-from app.models.patient import Patient
-
-from app.models.appointment import Appointment
-from app.models.medication import Medication
-from app.models.discharge_record import DischargeRecord
-
+from app.auth.dependencies import get_current_user
 
 # Create an in-memory SQLite database for testing
 SQLALCHEMY_DATABASE_URL = "sqlite://"
@@ -94,7 +92,12 @@ def client(db_session: Session) -> Generator[TestClient, None, None]:
     def override_get_db() -> Generator[Session, None, None]:
         yield db_session
 
+    def override_get_current_user() -> dict[str, str]:
+        test_user_dict = { "sub": "test-user-123", "token_use": "access", "client_id": "test-client"}
+        return test_user_dict
+        
     app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = override_get_current_user
 
     try:
         with TestClient(app) as test_client:
