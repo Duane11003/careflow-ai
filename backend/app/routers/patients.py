@@ -1,20 +1,19 @@
 from typing import Annotated
 
+from app.auth.dependencies import get_current_user
 from app.database import get_db
+from app.schemas.appointment import Appointment as AppointmentSchema
+from app.schemas.discharge_record import DischargeRecord as DischargeRecordSchema
 from app.schemas.medication import Medication as MedicationSchema
 from app.schemas.patient import Patient
+from app.services.appointment_service import get_appointments_by_patient_id
+from app.services.discharge_record_service import get_discharge_records_by_patient_id
 from app.services.medication_service import get_medications_by_patient_id
 from app.services.patient_service import get_all_patients, get_patient_by_id
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.schemas.appointment import Appointment as AppointmentSchema
-from app.services.appointment_service import get_appointments_by_patient_id
-
-from app.schemas.discharge_record import DischargeRecord as DischargeRecordSchema
-from app.services.discharge_record_service import get_discharge_records_by_patient_id
-
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(get_current_user)])
 
 
 @router.get('/api/patients', response_model=list[Patient])
