@@ -71,6 +71,7 @@ def test_valid_token_returns_200(auth_client: TestClient):
             "sub": "test-user-123",
             "token_use": "access",
             "client_id": "test-client",
+            "cognito:groups": ["clinician"]
         }
 
         response = auth_client.get(
@@ -81,6 +82,6 @@ def test_valid_token_returns_200(auth_client: TestClient):
         )
 
         assert response.status_code == 200
-        assert len(response.json()) == 3
+        assert response.json() == []
 
         mock_verify.assert_called_once_with("valid-token")

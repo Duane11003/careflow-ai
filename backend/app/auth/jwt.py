@@ -36,5 +36,5 @@ def verify_access_token(token: str) -> dict:
 
     if payload.get("token_use") != "access" or payload.get("client_id") != COGNITO_CLIENT_ID:
         raise HTTPException(status_code=401, detail="Invalid access token", headers={"WWW-Authenticate": "Bearer"})
-        
+
     return payload
