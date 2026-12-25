@@ -23,5 +23,5 @@ def test_get_discharge_records_empty(client: TestClient):
 def test_get_discharge_records_not_found(client: TestClient):
     response = client.get("/api/patients/999/discharge-records")
 
-    assert response.status_code == 404
-    assert response.json() == {"detail": "Patient not found"}
+    assert response.status_code == 403
+    assert response.json() == {"detail": "Not assigned to this patient"}

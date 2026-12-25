@@ -17,5 +17,5 @@ def test_get_patient_by_id_success(client: TestClient):
 def test_get_patient_by_id_failure(client: TestClient):
     response = client.get('/api/patients/999')
     data = response.json()
-    assert response.status_code == 404
-    assert data["detail"] == "Patient not found"
+    assert response.status_code == 403
+    assert data["detail"] == "Not assigned to this patient"

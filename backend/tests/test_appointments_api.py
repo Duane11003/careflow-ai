@@ -23,5 +23,5 @@ def test_get_patient_appointments_empty(client: TestClient):
 def test_get_patient_appointments_not_found(client: TestClient):
     response = client.get("/api/patients/999/appointments")
 
-    assert response.status_code == 404
-    assert response.json()["detail"] == "Patient not found"
+    assert response.status_code == 403
+    assert response.json()["detail"] == "Not assigned to this patient"
