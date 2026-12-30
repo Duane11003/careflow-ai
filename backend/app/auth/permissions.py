@@ -8,6 +8,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "discharges:read",
         "discharges:update",
         "discharges:approve",
+        "documents:upload",
     },
     "care_coordinator": {
         "patients:read",
@@ -16,6 +17,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "appointments:manage",
         "discharges:read",
         "discharges:update",
+        "documents:upload",
     },
     "pharmacist": {
         "patients:read_limited",

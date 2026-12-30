@@ -11,6 +11,7 @@ from app.models.medication import Medication
 from app.models.appointment import Appointment
 from app.models.discharge_record import DischargeRecord
 from app.models.patient_assignment import PatientAssignment
+from app.models.document import Document
 
 from app.config import DATABASE_URL
 
