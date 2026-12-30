@@ -12,8 +12,10 @@ from app.services.discharge_record_service import get_discharge_records_by_patie
 from app.services.medication_service import get_medications_by_patient_id
 from app.services.patient_assignment_service import get_patients_assigned_to_user
 from app.services.patient_service import get_patient_by_id
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from sqlalchemy.orm import Session
+from app.services.document_storage_service import save_document
+from app.services.document_validation_service import validate_document
 
 router = APIRouter(dependencies=[Depends(get_current_user)])
 
@@ -61,3 +63,5 @@ def get_patient_discharge_records(patient_id: int, db: Annotated[Session, Depend
         raise HTTPException(status_code=404, detail="Patient not found")
 
     return get_discharge_records_by_patient_id(db, patient_id)
+
+
