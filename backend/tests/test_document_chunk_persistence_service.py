@@ -1,4 +1,3 @@
-
 from datetime import date
 
 import pytest
@@ -100,6 +99,8 @@ def test_save_document_chunks(db_session: Session, document: Document):
         chunks,
     )
 
+    db_session.commit()
+
     stored = get_stored_chunks(db_session, document.id)
 
     assert count == 2
@@ -158,6 +159,8 @@ def test_invalid_chunk_metadata_preserves_existing_chunks(
         original,
     )
 
+    db_session.commit()
+
     invalid = make_chunks(
         document.id,
         99999,
@@ -198,6 +201,8 @@ def test_reprocessing_replaces_existing_chunks(
         original,
     )
 
+    db_session.commit()
+
     replacement = make_chunks(
         document.id,
         document.patient_id,
@@ -210,6 +215,8 @@ def test_reprocessing_replaces_existing_chunks(
         document.patient_id,
         replacement,
     )
+
+    db_session.commit()
 
     stored = get_stored_chunks(db_session, document.id)
 
@@ -237,6 +244,8 @@ def test_database_failure_rolls_back_deletion(
         document.patient_id,
         original,
     )
+
+    db_session.commit()
 
     replacement = make_chunks(
         document.id,
@@ -268,7 +277,39 @@ def test_database_failure_rolls_back_deletion(
             simulate_database_failure,
         )
 
+    db_session.rollback()
+
     stored = get_stored_chunks(db_session, document.id)
 
     assert len(stored) == 1
     assert stored[0].text == "Original chunk"
+
+
+def test_save_document_chunks_does_not_commit(
+    db_session: Session,
+    document: Document,
+):
+    document_id = document.id
+    patient_id = document.patient_id
+
+    chunks = make_chunks(
+        document_id,
+        patient_id,
+        ["First chunk"],
+    )
+
+    count = save_document_chunks(
+        db_session,
+        document_id,
+        patient_id,
+        chunks,
+    )
+
+    assert count == 1
+    assert len(get_stored_chunks(db_session, document_id)) == 1
+
+    db_session.rollback()
+
+    stored = get_stored_chunks(db_session, document_id)
+
+    assert len(stored) == 0
